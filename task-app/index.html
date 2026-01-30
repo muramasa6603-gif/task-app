@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <title>タスク管理アプリ</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <h1>タスク管理アプリ</h1>
+
+  <!-- タスク一覧画面 -->
+  <div id="list-view">
+    <button id="newTaskBtn">新規タスク作成</button>
+    <select id="sortSelect">
+      <option value="date">期限順</option>
+      <option value="status">完了順</option>
+    </select>
+    <ul id="taskList"></ul>
+  </div>
+
+  <!-- タスク作成画面 -->
+  <div id="create-view" style="display:none;">
+    <h2>タスク作成</h2>
+    <form id="create-form">
+      <label>タイトル: <input type="text" id="new-title" required></label><br>
+      <label>期限: <input type="date" id="new-date" required></label><br>
+      <label>詳細: <textarea id="new-detail"></textarea></label><br>
+      <button type="button" id="saveNewBtn">保存</button>
+      <button type="button" id="cancelCreateBtn">キャンセル</button>
+    </form>
+  </div>
+
+  <!-- タスク詳細／編集画面 -->
+  <div id="detail-view" style="display:none;">
+    <h2>タスク詳細／編集</h2>
+    <form id="edit-form">
+      <input type="hidden" id="edit-id">
+      <label>タイトル: <input type="text" id="edit-title" required></label><br>
+      <label>期限: <input type="date" id="edit-date" required></label><br>
+      <label>詳細: <textarea id="edit-detail"></textarea></label><br>
+      <label><input type="checkbox" id="edit-complete"> 完了済み</label><br>
+      <button type="button" id="saveEditBtn">保存</button>
+      <button type="button" id="deleteBtn">削除</button>
+      <button type="button" id="cancelEditBtn">キャンセル</button>
+    </form>
+  </div>
+</body>
+</html>
